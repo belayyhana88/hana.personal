@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Post{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="admin-form-box">
+            <h1>✏️ Edit Post</h1>
+            <p class="form-subtitle">Make your post even better! 💕</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="blog-form">
+                <div class="form-group">
+                    <label>📝 Title:</label>
+                    <input type="text" name="title" value="{{ post.title }}" required class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label>✨ Preview:</label>
+                    <textarea name="preview" required class="form-textarea" rows="3">{{ post.preview }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>💖 Content:</label>
+                    <textarea name="content" required class="form-textarea" rows="15">{{ post.content }}</textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-cute-primary">Update Post ✨</button>
+                    <a href="/admin" class="btn-cute-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

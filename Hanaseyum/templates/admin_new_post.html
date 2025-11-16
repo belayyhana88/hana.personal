@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}New Post{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="admin-form-box">
+            <h1>✍️ Write New Post</h1>
+            <p class="form-subtitle">Share your thoughts with the world! 🌸</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="blog-form">
+                <div class="form-group">
+                    <label>📝 Title:</label>
+                    <input type="text" name="title" required class="form-input" placeholder="Enter an amazing title...">
+                    <small>Make it catchy and engaging! ✨</small>
+                </div>
+
+                <div class="form-group">
+                    <label>✨ Preview (Short Description):</label>
+                    <textarea name="preview" required class="form-textarea" rows="3" placeholder="Write a short preview that appears on cards..."></textarea>
+                    <small>Keep it under 200 characters! 💕</small>
+                </div>
+
+                <div class="form-group">
+                    <label>💖 Content (Full Post):</label>
+                    <textarea name="content" required class="form-textarea" rows="15" placeholder="Write your full blog post here...
+
+Tips:
+- Write naturally, like you're talking to a friend
+- Use paragraphs to break up your text
+- Share your experiences and insights
+- Be authentic and true to yourself! 🌸"></textarea>
+                    <small>Take your time and let your creativity flow! ✨</small>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-cute-primary">Publish Post 🎉</button>
+                    <a href="/admin" class="btn-cute-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Hana Seyum{% endblock %}
+
+{% block content %}
+<!-- Step 1: Hi, I'm [Name] with Cool Background -->
+<section class="intro-section">
+    <div class="container">
+        <!-- Animated Background -->
+        <div class="animated-bg">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+            <div class="floating-shape shape-5"></div>
+        </div>
+
+        <div class="sparkle">✨</div>
+        <h1 id="typing-text"></h1>
+        <p class="cute-tagline" id="tagline" style="opacity: 0;">💻 Developer • ✍️ Writer • 🌸 Creator</p>
+        <div class="sparkle sparkle-right">✨</div>
+    </div>
+</section>
+
+<!-- Step 2: About Me with Picture -->
+<section class="about-section">
+    <div class="container">
+        <div class="about-grid">
+            <!-- About Text -->
+            <div class="about-text">
+                <h2>💖A little About Me</h2>
+                <p>
+                    "Hi! I'm Hana, originally from Ethiopia. I grew up in a small but loving family, raised by an
+                    incredible single mother who taught me the value of resilience, hard work, and lifelong
+                    learning. I have a Computer Science degree and a Master's in Global Economy & Business
+                    basically, this means I speak both code and chaos. Also, when the mood strikes, I write about
+                    things that grab my attention. So, welcome to my internet corner, where I dump all my thoughts
+                    and ideas."
+                </p>
+
+
+                <div class="cute-buttons">
+                    <a href="/blog" class="btn-cute-primary">📝 Read My Blog</a>
+                    <a href="/contact" class="btn-cute-secondary">✨ Contact Me</a>
+                </div>
+            </div>
+
+            <!-- Picture in Fun Shape -->
+            <div class="photo-section">
+                <div class="blob-shape">
+                    <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Hana Seyum">
+                </div>
+                <div class="floating-hearts">
+                    <span class="heart heart-1">💕</span>
+                    <span class="heart heart-2">💖</span>
+                    <span class="heart heart-3">🌸</span>
+                    <span class="heart heart-4">✨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Step 3: Modern Blog Section -->
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-header">
+            <h2>📚 Latest Posts</h2>
+            <p class="section-subtitle">Dive Into My Thoughts! 😊 🎀</p>
+        </div>
+
+        <div class="blog-modern-grid">
+            {% if posts %}
+                {% for post in posts %}
+                <article class="blog-modern-card">
+                    <div class="card-image">
+                        <div class="image-overlay"></div>
+                        <div class="category-badge">Blog</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="post-meta">
+                            <span class="meta-item">📅 {{ post.date }}</span>
+                            <span class="meta-item">⏱️ 5 min read</span>
+                        </div>
+                        <h3><a href="/blog/{{ post.id }}">{{ post.title }}</a></h3>
+                        <p class="card-excerpt">{{ post.preview }}</p>
+                        <div class="card-footer">
+                            <a href="/blog/{{ post.id }}" class="read-btn">
+                                Read More
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                            <div class="post-stats">
+                                <span class="stat-item">💕 {{ post.likes|default(0) }}</span>
+                                <span class="stat-item">💬 {{ post.comment_count|default(0) }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            {% else %}
+                <div class="no-posts-message">
+                    <p>✨ No posts yet! Check back soon for amazing content! 💕</p>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if posts %}
+        <div class="view-all-posts">
+            <a href="/blog" class="btn-view-all">View All Posts 🦋</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
